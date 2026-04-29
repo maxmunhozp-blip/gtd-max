@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GTD Max</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">GTD</div>
+    <nav class="sidebar-nav">
+      <button class="sidebar-btn active" data-view="dashboard" title="Dashboard">
+        <i data-lucide="target"></i>
+      </button>
+      <button class="sidebar-btn" data-view="inbox" title="Inbox">
+        <i data-lucide="inbox"></i>
+        <span class="sidebar-badge" id="inbox-badge" hidden>0</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- VIEW: Dashboard GTD -->
+    <div class="view active" id="view-dashboard">
+      <!-- Zona 1: Hero Task (Agora) -->
+      <div class="gtd-hero">
+        <div class="gtd-hero-inner">
+          <span class="gtd-label">AGORA</span>
+          <h1 class="gtd-hero-title" id="hero-title">Nenhuma tarefa urgente</h1>
+          <div class="gtd-hero-meta" id="hero-meta"></div>
+          <div class="gtd-hero-actions" id="hero-actions" style="display: none;">
+            <button class="gtd-btn-done" id="hero-done">
+              <i data-lucide="check"></i>
+              Feito
+            </button>
+            <button class="gtd-btn-skip" id="hero-skip">Pular</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zona 2: Próximas (Depois) -->
+      <div class="gtd-section">
+        <div class="gtd-section-inner">
+          <span class="gtd-label">DEPOIS</span>
+          <div class="gtd-list" id="list-proximas">
+            <div class="gtd-empty">Nenhuma tarefa pra hoje</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zona 3: Futuro (Esta Semana) -->
+      <div class="gtd-section gtd-section-light">
+        <div class="gtd-section-inner">
+          <span class="gtd-label">ESTA SEMANA</span>
+          <div class="gtd-list gtd-list-compact" id="list-futuro">
+            <div class="gtd-empty">Nenhuma tarefa pro backlog</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW: Inbox -->
+    <div class="view" id="view-inbox">
+      <div class="view-header">
+        <button class="btn-back" onclick="goToDashboard()">
+          <i data-lucide="arrow-left" class="icon-sm"></i>
+          Voltar
+        </button>
+        <h2>Inbox</h2>
+        <span class="view-meta" id="inbox-meta">0 itens</span>
+        <button class="btn-primary" id="btn-process" onclick="startWizard()">
+          <i data-lucide="zap" class="icon-sm"></i>
+          Processar
+        </button>
+      </div>
+      <div class="inbox-container">
+        <div class="inbox-list" id="inbox-list">
+          <div class="inbox-empty">Inbox vazio. Adicione itens abaixo.</div>
+        </div>
+        <form class="inbox-add" id="inbox-form">
+          <input type="text" id="inbox-input" placeholder="Adicionar item no inbox..." autocomplete="off">
+          <button type="submit">
+            <i data-lucide="plus"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Wizard GTD -->
+  <div class="wizard-overlay" id="wizard-overlay">
+    <div class="wizard-progress-bar">
+      <div class="wizard-progress-fill" id="wizard-progress"></div>
+    </div>
+    <div class="wizard-container">
+      <div class="wizard-header">
+        <span class="wizard-counter" id="wizard-counter">Item 1 de 1</span>
+        <button class="wizard-close" id="wizard-close">
+          <i data-lucide="x" class="icon-sm"></i>
+        </button>
+      </div>
+      <div class="wizard-card">
+        <div class="wizard-item-source">Inbox</div>
+        <h2 class="wizard-item-title" id="wizard-item-title">Carregando...</h2>
+
+        <div class="wizard-question" id="wizard-question">
+          <div class="wizard-question-icon" id="wizard-icon">
+            <i data-lucide="help-circle"></i>
+          </div>
+          <h3 class="wizard-question-text" id="wizard-question-text">Carregando pergunta...</h3>
+        </div>
+
+        <div class="wizard-options" id="wizard-options">
+          <!-- Botões inseridos dinamicamente -->
+        </div>
+
+        <div class="wizard-footer">
+          <button class="wizard-btn-skip" id="wizard-skip">
+            <i data-lucide="arrow-right" class="icon-sm"></i>
+            Pular
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
